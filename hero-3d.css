@@ -1,0 +1,140 @@
+/* ============================================================
+   hero-3d.css  ·  HOME — "Digitaler Zwilling" hero
+   Carga DESPUÉS de styles.css y home.css (gana en orden).
+   Solo afecta a la HOME. No toca el resto del silo.
+   ============================================================ */
+
+:root {
+    --wpx-blue: #320AFF;          /* azul de marca exacto (sparky) */
+    --wpx-blue-soft: #6b5cff;
+    --wpx-ink: #0a0f1f;
+    --wpx-paper: #e9f0fd;
+}
+
+/* ---------- Capa de escenario 3D (absoluta dentro de .hero, scroll unificado) ---------- */
+.hero-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 0;                    /* sobre .tunnel-bg (-1), bajo el contenido (2) */
+    pointer-events: none;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    contain: layout paint style;
+}
+
+.hero-stage > * {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+}
+
+#hero-canvas {
+    width: 100%;
+    height: 100%;
+    opacity: 1;
+    display: block;
+}
+
+/* Poster blueprint: ES el elemento LCP y el fallback de reduced-motion */
+.hero-poster-img {
+    width: min(1120px, 94vw);
+    height: auto;
+    max-height: 88vh;
+    object-fit: contain;
+    transform: translateY(5vh);
+    opacity: 1;
+    filter: drop-shadow(0 24px 60px rgba(50, 10, 255, 0.10));
+}
+
+/* Construcción desde el suelo: primer frame = solo base visible */
+.hero-poster-img,
+#hero-canvas,
+#hero-video {
+    clip-path: inset(100% 0 0 0);
+    -webkit-clip-path: inset(100% 0 0 0);
+}
+
+#hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;
+    display: none;
+}
+
+/* Fallback CSS si GSAP no está disponible */
+@keyframes heroBuildReveal {
+    from {
+        clip-path: inset(100% 0 0 0);
+        -webkit-clip-path: inset(100% 0 0 0);
+    }
+    to {
+        clip-path: inset(0% 0 0 0);
+        -webkit-clip-path: inset(0% 0 0 0);
+    }
+}
+
+.hero-build-reveal {
+    animation: heroBuildReveal 2.1s cubic-bezier(.19, .8, .22, 1) forwards;
+}
+
+.hero-eyebrow {
+    /* Animation handled by GSAP in main.js; CSS is fallback only */
+}
+
+/* Fallback: show eyebrow statically if GSAP never ran */
+@supports not (animation-timeline: scroll()) {
+    /* intentionally empty — GSAP governs this */
+}
+
+/* If js-loading is still present after 3 s, something failed — reveal all */
+.hero-eyebrow { transition: opacity 0.4s ease; }
+
+/* ---------- ENTRANCE ANIMATIONS ---------- */
+@keyframes heroRise {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    /* Mobile poster (hero-poster-mobile.svg / hero-poster-cloud-mobile.svg).
+       Both share the viewBox "398 0 780 860"; the building towers run from
+       y≈106 (apex) to y≈678 (base), so the building's centre sits at ≈46%
+       of the SVG height. We size by HEIGHT (stable across phone aspect
+       ratios) and anchor that 46% point to the centre of the viewport,
+       instead of centring the whole SVG box — otherwise the empty sky band
+       above the towers and the ground plane below push the building high.
+       The building now sits behind the hero title/subtitle, centred. */
+    .hero-poster-img {
+        width: auto;
+        height: 64vh;
+        max-height: none;
+        max-width: none;
+        inset: auto;
+        top: 50%;
+        left: 50%;
+        margin: 0;
+        transform: translate(-11%, 20%);
+    }
+}
+
+/* ---------- Accesibilidad: reduce motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    #hero-canvas, #hero-video { display: none !important; }
+    .hero-poster-img,
+    #hero-canvas,
+    #hero-video {
+        opacity: 1 !important;
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
+        animation: none !important;
+    }
+    .hero-eyebrow { animation: none !important; opacity: 1 !important; transform: none !important; }
+}

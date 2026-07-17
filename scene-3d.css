@@ -1,0 +1,208 @@
+/* ============================================================
+   components/scene-3d/scene-3d.css · wisepex
+   ------------------------------------------------------------
+   Styles for the premium interaction layer. Load this LAST (after
+   styles.css, the page CSS and hero-3d.css) so its tie-break rules
+   win over the legacy :hover transforms on cards.
+
+   Brand tokens are inherited from styles.css / hero-3d.css; only the
+   few it needs locally are restated.
+   ============================================================ */
+
+:root {
+  --wpx-blue-rgb: 50, 10, 255;     /* #320AFF */
+  --wpx-accent-rgb: 107, 92, 255;  /* #6b5cff */
+}
+
+/* ------------------------------------------------------------
+   1. Scroll-reveal initial state
+   Only applied while JS is confirmed (html.js-motion). If the
+   motion module fails, the class is removed and content shows.
+   ------------------------------------------------------------ */
+.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  will-change: opacity, transform, filter;
+}
+
+/* Once a reveal has finished, settle() clears the inline styles Motion
+   left behind and adds .is-revealed. This rule keeps the element visible
+   so it doesn't fall back to the hidden initial state above, while
+   leaving transform free for the class-based 3D tilt to take over. */
+.js-motion [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  will-change: auto;
+}
+
+/* ------------------------------------------------------------
+   2. Spotlight glow
+   A cursor-following radial highlight painted as an overlay. The
+   position comes from --spot-x / --spot-y (set in spotlight.js);
+   visibility from --spot-opacity. pointer-events:none so it never
+   eats clicks. Composited (opacity/transform only) -> cheap.
+   ------------------------------------------------------------ */
+.has-spotlight {
+  position: relative;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+  --spot-size: 26rem;
+}
+.has-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: var(--spot-opacity);
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    var(--spot-size) var(--spot-size) at var(--spot-x) var(--spot-y),
+    rgba(var(--wpx-accent-rgb), 0.16),
+    rgba(var(--wpx-blue-rgb), 0.06) 40%,
+    transparent 68%
+  );
+}
+
+/* Keep card content above the glow overlay. */
+.feature-card.has-spotlight > *,
+.lebenszyklus-card.has-spotlight > *,
+.content-block-kontakt.has-spotlight > * { position: relative; z-index: 4; }
+
+/* ------------------------------------------------------------
+   3. 3D tilt
+   Cards carrying data-tilt rotate slightly toward the cursor. The
+   combined .show.is-tilting selector matches the legacy
+   .show:hover specificity (0,3,0); loaded last, it wins the tie.
+   transform-style preserves depth for nested imagery.
+   ------------------------------------------------------------ */
+.feature-card[data-tilt],
+.lebenszyklus-card[data-tilt] {
+  --rx: 0deg;
+  --ry: 0deg;
+  transform-style: preserve-3d;
+  transition: transform 0.4s cubic-bezier(0.19, 0.8, 0.22, 1),
+              box-shadow 0.4s ease, border-color 0.3s ease, background 0.3s ease;
+}
+.feature-card.show.is-tilting,
+.lebenszyklus-card.show.is-tilting,
+.feature-card.is-tilting,
+.lebenszyklus-card.is-tilting {
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
+  box-shadow: 0 30px 60px rgba(var(--wpx-blue-rgb), 0.16),
+              0 12px 24px rgba(0, 0, 0, 0.12);
+  z-index: 5;
+}
+/* Lift the imagery a touch on the Z axis for parallax-in-card depth. */
+.feature-card.is-tilting .feature-image-container,
+.lebenszyklus-card.is-tilting .lebenszyklus-image-container {
+  transform: translateZ(34px);
+  transition: transform 0.4s cubic-bezier(0.19, 0.8, 0.22, 1);
+}
+.feature-card[data-tilt] .feature-image-container,
+.lebenszyklus-card[data-tilt] .lebenszyklus-image-container {
+  transition: transform 0.4s cubic-bezier(0.19, 0.8, 0.22, 1);
+  transform: translateZ(0);
+}
+
+/* ------------------------------------------------------------
+   4. Magnetic CTA
+   The button eases toward the cursor (--mag-x / --mag-y from
+   spotlight.js). Layered with the existing :hover lift via a CSS
+   variable so the two don't clobber each other.
+   ------------------------------------------------------------ */
+[data-magnetic] {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  transform: translate(var(--mag-x), var(--mag-y));
+  transition: transform 0.25s cubic-bezier(0.19, 0.8, 0.22, 1),
+              box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+[data-magnetic]:hover {
+  transform: translate(var(--mag-x), calc(var(--mag-y) - 3px));
+}
+
+/* ------------------------------------------------------------
+   5. Reusable 3D accent card (scene-3d.js host)
+   ------------------------------------------------------------ */
+.scene-3d-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  gap: 2.5rem;
+  border-radius: 32px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.scene-3d-card__content {
+  flex: 1;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+.scene-3d-card__eyebrow {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--wpx-blue, #320aff);
+  margin: 0;
+}
+.scene-3d-card__title {
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--wpx-ink, #0a0f1f);
+  margin: 0;
+}
+.scene-3d-card__text {
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.55;
+  color: #2a3142;
+  margin: 0;
+  max-width: 42ch;
+}
+.scene-3d-card__canvas {
+  flex: 1;
+  position: relative;
+  min-height: 340px;
+  /* CSS poster so the block is never empty before/without WebGL */
+  background:
+    radial-gradient(60% 60% at 50% 45%, rgba(var(--wpx-accent-rgb), 0.18), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(var(--wpx-blue-rgb), 0.06) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(var(--wpx-blue-rgb), 0.06) 0 1px, transparent 1px 26px);
+}
+.scene-3d-card__canvas canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .scene-3d-card { flex-direction: column; gap: 0; }
+  .scene-3d-card__canvas { min-height: 300px; order: -1; }
+}
+
+/* ------------------------------------------------------------
+   6. Accessibility — reduced motion neutralises the lot
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .js-motion [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .has-spotlight::after { display: none; }
+  .feature-card.is-tilting,
+  .lebenszyklus-card.is-tilting { transform: none; }
+  [data-magnetic] { transform: none; }
+}

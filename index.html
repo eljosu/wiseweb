@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IT-Beratung & Softwareentwicklung Mittelstand – wisepex GmbH</title>
+    <meta name="description" content="Digitalisierung für Bau, Infrastruktur und Immobilien — auf Basis von Microsoft Azure, Microsoft 365 und Power BI. Praxisnah und transparent.">
+    <link rel="canonical" href="https://wisepex.com/">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wisepex.com/">
+    <meta property="og:title" content="IT-Beratung &amp; Softwareentwicklung für den Mittelstand – wisepex GmbH">
+    <meta property="og:description" content="Digitalisierung für Bau, Infrastruktur und Immobilien — auf Basis von Microsoft Azure, Microsoft 365 und Power BI. Praxisnah und transparent.">
+    <meta property="og:image" content="https://wisepex.com/img/og-wisepex.png">
+    <meta property="og:locale" content="de_DE">
+    <meta property="og:site_name" content="wisepex GmbH">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="IT-Beratung &amp; Softwareentwicklung für den Mittelstand – wisepex GmbH">
+    <meta name="twitter:description" content="Digitalisierung für Bau, Infrastruktur und Immobilien — auf Basis von Microsoft Azure, Microsoft 365 und Power BI. Praxisnah und transparent.">
+    <meta name="twitter:image" content="https://wisepex.com/img/og-wisepex.png">
+    <meta name="theme-color" content="#c3d4f2">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Wisepex" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" as="image" href="hero-poster.svg" type="image/svg+xml" media="(min-width: 769px)" fetchpriority="high">
+    <link rel="preload" as="image" href="hero-poster-mobile.svg" type="image/svg+xml" media="(max-width: 768px)" fetchpriority="high">
+    <script>
+    (function (e) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (!location.hash) scrollTo(0, 0);
+      e.classList.remove('no-js');
+      e.classList.add('js', 'js-loading');
+      setTimeout(function () { e.classList.remove('js-loading'); }, 3500);
+    })(document.documentElement);
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="nav-dropdown.css">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="hero-3d.css">
+    <link rel="stylesheet" href="scene-3d.css">
+    <style>
+        /* Solo index.html: scroll-indicator por encima de us-section (tablet/desktop) */
+        @media (min-width: 768px) {
+            .hero-scroll-indicator {
+                bottom: max(5.5rem, calc(3vh + 3.75rem));
+            }
+        }
+    </style>
+    <noscript>
+        <style>
+            .hero-scroll-indicator { display: none; }
+            .hero-poster-img { clip-path: none !important; -webkit-clip-path: none !important; }
+            .us-inner { opacity: 1; transform: none; }
+        </style>
+    </noscript>
+</head>
+<body class="bg-dark-base text-white antialiased">
+
+    <a href="#main-content" class="skip-link">Zum Inhalt springen</a>
+
+    <!-- Navbar -->
+    <header class="nav-wrapper" role="banner">
+        <nav class="navbar" aria-label="Hauptnavigation">
+            <div class="logo-nav">
+                <a href="/" aria-label="wisepex Startseite">
+                    <img src="img/black-logo-wisepex.png" alt="wisepex GmbH – IT-Beratung für den Mittelstand" class="logo-nav-img" width="160" height="50">
+                </a>
+            </div>
+
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menü öffnen">
+                <span class="nav-toggle-box" aria-hidden="true">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </span>
+            </button>
+
+            <ul class="nav-links" id="nav-menu">
+                <li class="nav-divider" aria-hidden="true"></li>
+
+                <!-- LEISTUNGEN -->
+                <li class="nav-item nav-item--has-menu">
+                    <span class="nav-link-group">
+                        <a href="/leistungen/" id="leistungen-link" class="nav-link">LEISTUNGEN</a>
+                        <button class="nav-caret" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="megamenu-leistungen" aria-label="Untermenü Leistungen anzeigen">
+                            <svg class="nav-caret-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </span>
+                    <div class="nav-mega nav-mega--services" id="megamenu-leistungen" role="region" aria-label="Leistungen – Untermenü">
+                        <div class="nav-mega-inner">
+                            <div class="nav-mega-head">
+                                <span class="nav-mega-eyebrow">Leistungen</span>
+                                <a href="/leistungen/" class="nav-mega-hub">Alle Leistungen <span aria-hidden="true">→</span></a>
+                            </div>
+                            <div class="nav-mega-grid nav-mega-grid--services">
+                                <a class="nav-mega-item" href="/leistungen/softwareentwicklung">
+                                    <span class="nav-mega-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>
+                                    </span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">Softwareentwicklung</span>
+                                        <span class="nav-mega-desc">Maßgeschneiderte, skalierbare Lösungen.</span>
+                                    </span>
+                                </a>
+                                <a class="nav-mega-item" href="/leistungen/cloud-infrastruktur">
+                                    <span class="nav-mega-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.98 6 6 0 0 0-11.64-1.6A4 4 0 0 0 6.5 19Z"/></svg>
+                                    </span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">Cloud-Infrastruktur</span>
+                                        <span class="nav-mega-desc">Sichere, resiliente Cloud-Umgebungen.</span>
+                                    </span>
+                                </a>
+                                <a class="nav-mega-item" href="/leistungen/integration-schnittstellen">
+                                    <span class="nav-mega-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.3 7.2 16.5 11M7.3 16.8 16.5 13"/></svg>
+                                    </span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">Integration &amp; Schnittstellen</span>
+                                        <span class="nav-mega-desc">Systeme und Daten sauber verbinden.</span>
+                                    </span>
+                                </a>
+                                <a class="nav-mega-item" href="/leistungen/daten-reporting">
+                                    <span class="nav-mega-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="13" y="7" width="3" height="10" rx="1"/></svg>
+                                    </span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">Daten &amp; Reporting</span>
+                                        <span class="nav-mega-desc">Belastbare Entscheidungsgrundlagen.</span>
+                                    </span>
+                                </a>
+                                <a class="nav-mega-item" href="/leistungen/projektmanagement">
+                                    <span class="nav-mega-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+                                    </span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">Projektmanagement</span>
+                                        <span class="nav-mega-desc">Planung und Steuerung mit Transparenz.</span>
+                                    </span>
+                                </a>
+                                <a class="nav-mega-item" href="/leistungen/ki-enablement">
+                                    <span class="nav-mega-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7.5 10 10.5M17 7.5 14 10.5M7 16.5 10 13.5M17 16.5 14 13.5"/></svg>
+                                    </span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">KI-Enablement</span>
+                                        <span class="nav-mega-desc">Prozessautomatisierung &amp; KI-Strategie</span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="nav-divider" aria-hidden="true"></li>
+
+                <!-- BRANCHEN (new silo) -->
+                <li class="nav-item nav-item--has-menu">
+                    <span class="nav-link-group">
+                        <a href="/branchen/" id="branchen" class="nav-link">BRANCHEN</a>
+                        <button class="nav-caret" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="megamenu-branchen" aria-label="Untermenü Branchen anzeigen">
+                            <svg class="nav-caret-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </span>
+                    <div class="nav-mega nav-mega--phasen" id="megamenu-branchen" role="region" aria-label="Branchen – Untermenü">
+                        <div class="nav-mega-inner">
+                            <div class="nav-mega-head">
+                                <span class="nav-mega-eyebrow">Branchen</span>
+                                <a href="/branchen/" class="nav-mega-hub">Alle Branchen <span aria-hidden="true">→</span></a>
+                            </div>
+                            <div class="nav-mega-grid nav-mega-grid--phasen">
+                                <a class="nav-mega-item" href="/branchen/infrastruktur-energieversorgung">
+                                    <span class="nav-mega-num" aria-hidden="true">01</span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">Infrastruktur &amp; Energieversorgung</span>
+                                        <span class="nav-mega-desc">Projektplattformen für Netzausbau.</span>
+                                    </span>
+                                </a>
+                                <a class="nav-mega-item" href="/branchen/bauwirtschaft">
+                                    <span class="nav-mega-num" aria-hidden="true">02</span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">Bauwirtschaft</span>
+                                        <span class="nav-mega-desc">Operative Abläufe digitalisieren.</span>
+                                    </span>
+                                </a>
+                                <a class="nav-mega-item" href="/branchen/immobilien-assets">
+                                    <span class="nav-mega-num" aria-hidden="true">03</span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">Immobilien &amp; Assets</span>
+                                        <span class="nav-mega-desc">Portfolios konsolidieren, sauber reporten.</span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="nav-divider" aria-hidden="true"></li>
+
+                <!-- PROJEKTPHASEN -->
+                <li class="nav-item nav-item--has-menu">
+                    <span class="nav-link-group">
+                        <a href="/projektphasen/" id="projektphasen" class="nav-link">PROJEKTPHASEN</a>
+                        <button class="nav-caret" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="megamenu-projektphasen" aria-label="Untermenü Projektphasen anzeigen">
+                            <svg class="nav-caret-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </span>
+                    <div class="nav-mega nav-mega--phasen" id="megamenu-projektphasen" role="region" aria-label="Projektphasen – Untermenü">
+                        <div class="nav-mega-inner">
+                            <div class="nav-mega-head">
+                                <span class="nav-mega-eyebrow">Vorgehen</span>
+                                <a href="/projektphasen/" class="nav-mega-hub">Vorgehen im Überblick <span aria-hidden="true">→</span></a>
+                            </div>
+                            <div class="nav-mega-grid nav-mega-grid--phasen">
+                                <a class="nav-mega-item" href="/projektphasen/business-enablement">
+                                    <span class="nav-mega-num" aria-hidden="true">01</span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">Business Enablement</span>
+                                        <span class="nav-mega-desc">Ziele, Nutzen und Rahmen definieren.</span>
+                                    </span>
+                                </a>
+                                <a class="nav-mega-item" href="/projektphasen/requirement-engineering">
+                                    <span class="nav-mega-num" aria-hidden="true">02</span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">Requirement Engineering</span>
+                                        <span class="nav-mega-desc">Anforderungen präzise erfassen.</span>
+                                    </span>
+                                </a>
+                                <a class="nav-mega-item" href="/projektphasen/loesungsdesign">
+                                    <span class="nav-mega-num" aria-hidden="true">03</span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">Lösungsdesign</span>
+                                        <span class="nav-mega-desc">Architektur und Konzept entwerfen.</span>
+                                    </span>
+                                </a>
+                                <a class="nav-mega-item" href="/projektphasen/prozess-it-architektur">
+                                    <span class="nav-mega-num" aria-hidden="true">04</span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">Prozess &amp; IT-Architektur</span>
+                                        <span class="nav-mega-desc">Strukturen und Systeme planen.</span>
+                                    </span>
+                                </a>
+                                <a class="nav-mega-item" href="/projektphasen/implementierung">
+                                    <span class="nav-mega-num" aria-hidden="true">05</span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">Implementierung</span>
+                                        <span class="nav-mega-desc">Umsetzung und Integration.</span>
+                                    </span>
+                                </a>
+                                <a class="nav-mega-item" href="/projektphasen/service-management">
+                                    <span class="nav-mega-num" aria-hidden="true">06</span>
+                                    <span class="nav-mega-text">
+                                        <span class="nav-mega-title">Service Management</span>
+                                        <span class="nav-mega-desc">Stabiler Betrieb und Support.</span>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="nav-divider" aria-hidden="true"></li>
+
+                <!-- INSIGHTS (kein Mega-Panel — der Hub ist die Übersicht) -->
+                <li class="nav-item">
+                    <span class="nav-link-group"><a href="/insights/" id="insights" class="nav-link">INSIGHTS</a></span>
+                </li>
+
+                <li class="nav-divider" aria-hidden="true"></li>
+
+                <!-- ÜBER UNS -->
+                <li class="nav-item">
+                    <span class="nav-link-group"><a href="/uber-uns" id="uber-uns" class="nav-link">ÜBER UNS</a></span>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <!-- Hero -->
+        <section class="hero" aria-labelledby="hero-headline">
+            <div id="hero-stage" class="hero-stage" data-variant="twin">
+                <canvas id="hero-canvas"></canvas>
+                <picture>
+                    <source srcset="hero-poster-mobile.svg" media="(max-width: 768px)" width="780" height="860">
+                    <img id="hero-poster" class="hero-poster-img" src="hero-poster.svg" width="1600" height="1000" alt="3D Fallback Animation" aria-hidden="true">
+                </picture>
+            </div>
+            <div class="hero-gradient" aria-hidden="true"></div>
+            <div class="hero-vignette" aria-hidden="true"></div>
+
+            <div class="hero-content">
+                <h1 id="hero-headline" class="hero-headline">Digitalisierung für Bau, Infrastruktur & Immobilien</h1>
+                <p class="hero-subheadline">Von der Architektur bis zum laufenden System — Baudigitalisierung und Digitalisierung Infrastruktur auf Basis von Microsoft Azure, Microsoft 365 und Power BI.</p>
+                <div class="hero-cta-wrap">
+                    <a href="/kontakt" class="btn-primary magnetic-btn" aria-label="Kostenloses Erstgespräch vereinbaren">
+                        <span class="btn-label">Kostenloses Erstgespräch</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-scroll-indicator" aria-hidden="true">
+                <span>Scroll</span>
+                <div class="hero-scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- USP Manifesto -->
+        <section class="us-section" aria-labelledby="us-title" data-us-manifesto>
+            <h2 id="us-title" class="us-visually-hidden">Positionierung von wisepex</h2>
+            <div class="us-inner">
+                <blockquote class="us-manifesto" cite="https://wisepex.com/">
+
+                    <!-- Blueprint spine: se dibuja con el scroll. Decorativa. -->
+                    <div class="us-spine" aria-hidden="true">
+                        <span class="us-spine-track"></span>
+                        <span class="us-spine-draw"></span>
+                        <span class="us-spine-cap us-spine-cap--start"></span>
+                        <span class="us-spine-cap us-spine-cap--end"></span>
+                    </div>
+
+                    <p class="us-statement">wisepex verbindet Branchentiefe mit technischer Umsetzungskompetenz.</p>
+
+                    <div class="us-contrast">
+                        <p class="us-negation">
+                            <span class="us-negation-mark" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="m8.5 15.5 7-7"/></svg>
+                            </span>
+                            <span class="us-negation-text">Kein Strategieberater, der nach dem Workshop geht.</span>
+                        </p>
+                        <hr class="us-rule" aria-hidden="true">
+                        <p class="us-negation">
+                            <span class="us-negation-mark" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="m8.5 15.5 7-7"/></svg>
+                            </span>
+                            <span class="us-negation-text">Kein Body-Leasing-Laden, der auf Abruf wartet.</span>
+                        </p>
+                    </div>
+
+                    <p class="us-closing"><span class="us-closing-accent">Verantwortung von der Architektur bis zum laufenden System.</span></p>
+
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section class="services-section" aria-labelledby="services-title">
+            <span id="leistungen" class="anchor-target"></span>
+            <div class="services-header">
+                <span class="section-label">Leistungen</span>
+                <h2 id="services-title" class="section-title">Digitale Lösungen mit System</h2>
+                <p class="faq-intro">Maßgeschneiderte IT-Leistungen für Baudigitalisierung, BIM-Integration und Infrastruktur — von der Analyse bis zum stabilen Betrieb.</p>
+            </div>
+
+            <div class="services-carousel">
+                <button type="button" class="services-arrow services-arrow--prev" aria-label="Vorherige Leistung">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <button type="button" class="services-arrow services-arrow--next" aria-label="Nächste Leistung">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+                <div class="services-track" role="list" tabindex="0">
+
+                    <article class="service-card" role="listitem">
+                        <div class="service-card-image">
+                            <img src="img/leistungen-01-software-entwicklung.png" alt="Softwareentwicklung und Programmierung" loading="lazy" width="800" height="500">
+                        </div>
+                        <div class="service-card-body">
+                            <h3 class="service-card-title"><a href="/leistungen/softwareentwicklung">SOFTWARE ENTWICKLUNG</a></h3>
+                            <p class="service-card-text">Wir entwickeln maßgeschneiderte Softwarelösungen. Technisch sauber, skalierbar und wartbar. Nahtlos integriert in bestehende Systemlandschaften. Mit Fokus auf Performance und Sicherheit.</p>
+                            <div class="service-tags">
+                                <span class="service-tag">CUSTOM</span>
+                                <span class="service-tag">SCALABLE</span>
+                                <span class="service-tag">API-FIRST</span>
+                            </div>
+                            <a href="/leistungen/softwareentwicklung" class="service-card-link">Mehr erfahren →</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card" role="listitem">
+                        <div class="service-card-image">
+                            <img src="img/leistungen-02-cloud-infrastruktur.png" alt="Cloud-Infrastruktur und Serverlandschaft" loading="lazy" width="800" height="500">
+                        </div>
+                        <div class="service-card-body">
+                            <h3 class="service-card-title"><a href="/leistungen/cloud-infrastruktur">CLOUD-INFRASTRUKTUR</a></h3>
+                            <p class="service-card-text">Wir konzipieren und betreiben stabile Cloud-Umgebungen. Von Architektur über Migration bis Betrieb. Sicher, resilient und leistungsfähig. Passend zu Ihrer Systemlandschaft.</p>
+                            <div class="service-tags">
+                                <span class="service-tag">CLOUD</span>
+                                <span class="service-tag">RESILIENT</span>
+                                <span class="service-tag">SECURE</span>
+                            </div>
+                            <a href="/leistungen/cloud-infrastruktur" class="service-card-link">Mehr erfahren →</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card" role="listitem">
+                        <div class="service-card-image">
+                            <img src="img/leistungen-03-integration-schnittstellen.png" alt="Systemintegration und Schnittstellen" loading="lazy" width="800" height="500">
+                        </div>
+                        <div class="service-card-body">
+                            <h3 class="service-card-title"><a href="/leistungen/integration-schnittstellen">INTEGRATION &amp; SCHNITTSTELLEN</a></h3>
+                            <p class="service-card-text">Wir verbinden Systeme und Datenquellen. Schnittstellen werden sauber definiert und umgesetzt. Daten fließen automatisiert statt manuell. Für durchgängige, stabile Prozesse.</p>
+                            <div class="service-tags">
+                                <span class="service-tag">API-FIRST</span>
+                                <span class="service-tag">DATAFLOW</span>
+                                <span class="service-tag">ERP-SYNC</span>
+                            </div>
+                            <a href="/leistungen/integration-schnittstellen" class="service-card-link">Mehr erfahren →</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card" role="listitem">
+                        <div class="service-card-image">
+                            <img src="img/leistungen-04-daten-reporting.png" alt="Datenanalyse und Reporting Dashboards" loading="lazy" width="800" height="500">
+                        </div>
+                        <div class="service-card-body">
+                            <h3 class="service-card-title"><a href="/leistungen/daten-reporting">DATEN &amp; REPORTING</a></h3>
+                            <p class="service-card-text">Wir strukturieren und konsolidieren Ihre Datenbasis. Kennzahlen werden eindeutig definiert. Dashboards liefern belastbare Entscheidungsgrundlagen. Daten werden nutzbar, nicht nur gesammelt.</p>
+                            <div class="service-tags">
+                                <span class="service-tag">REPORTING</span>
+                                <span class="service-tag">METRICS</span>
+                                <span class="service-tag">INSIGHTS</span>
+                            </div>
+                            <a href="/leistungen/daten-reporting" class="service-card-link">Mehr erfahren →</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card" role="listitem">
+                        <div class="service-card-image">
+                            <img src="img/leistungen-05-projektmanagement.png" alt="IT-Projektmanagement und Planung" loading="lazy" width="800" height="500">
+                        </div>
+                        <div class="service-card-body">
+                            <h3 class="service-card-title"><a href="/leistungen/projektmanagement">PROJEKTMANAGEMENT</a></h3>
+                            <p class="service-card-text">Wir übernehmen Planung und Steuerung Ihrer Projekte. Ziele, Budget und Zeitrahmen bleiben transparent. Risiken werden aktiv gemanagt. Fortschritt ist messbar und nachvollziehbar.</p>
+                            <div class="service-tags">
+                                <span class="service-tag">ROADMAP</span>
+                                <span class="service-tag">DELIVERY</span>
+                                <span class="service-tag">CONTROL</span>
+                            </div>
+                            <a href="/leistungen/projektmanagement" class="service-card-link">Mehr erfahren →</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card" role="listitem">
+                        <div class="service-card-image">
+                            <img src="img/leistungen-06-ki-enablement.png" alt="KI-Enablement und Prozessautomatisierung" loading="lazy" width="800" height="500">
+                        </div>
+                        <div class="service-card-body">
+                            <h3 class="service-card-title"><a href="/leistungen/ki-enablement">KI-ENABLEMENT</a></h3>
+                            <p class="service-card-text">Von KI-Strategie und Azure Copilot-Automatisierung bis hin zu smarten Bau-Lösungen (Dokumente, Zustand, Mängel, Reporting). Wir zeigen, wo KI heute schon Mehrwert bringt — und sagen ehrlich, wenn es noch zu früh ist.</p>
+                            <div class="service-tags">
+                                <span class="service-tag">COPILOT</span>
+                                <span class="service-tag">AZURE OPENAI</span>
+                                <span class="service-tag">AUTOMATISIERUNG</span>
+                            </div>
+                            <a href="/leistungen/ki-enablement" class="service-card-link">Mehr erfahren →</a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Why wisepex -->
+        <section class="why-section" aria-labelledby="why-title">
+            <div class="why-header">
+                <span class="section-label">Differenzierung</span>
+                <h2 id="why-title" class="section-title">Warum wisepex?</h2>
+            </div>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-card-icon" aria-hidden="true">◈</div>
+                    <h3 class="why-card-title">Transparent</h3>
+                    <p class="why-card-text">Klare Kommunikation, messbare Meilensteine und volle Einblicke in jeden Projektschritt – ohne versteckte Kosten.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-card-icon" aria-hidden="true">◇</div>
+                    <h3 class="why-card-title">Zukunftssicher</h3>
+                    <p class="why-card-text">Architekturen und Technologien, die mit Ihrem Unternehmen wachsen – stabil, sicher und erweiterbar.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-card-icon" aria-hidden="true">⬡</div>
+                    <h3 class="why-card-title">Skalierbar</h3>
+                    <p class="why-card-text">Von der ersten Lösung bis zur Enterprise-Skalierung – unsere Systeme passen sich Ihren Anforderungen an.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section" id="faq" aria-labelledby="faq-title">
+            <div class="faq-header">
+                <h2 id="faq-title" class="section-title">Sie haben Fragen?</h2>
+                <p class="faq-intro">Sie haben Fragen? Wir begleiten Sie transparent durch jede Phase unseres gemeinsamen Projekts. Hier beantworten wir die häufigsten Fragen rund um unsere Leistungen und Arbeitsweise.</p>
+            </div>
+
+            <div class="faq-list" role="list">
+                <div class="faq-item" role="listitem">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>Wie läuft ein typisches Projekt mit wisepex ab?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <div class="faq-answer-inner">
+                            <p>Wir starten mit einer Analyse Ihrer aktuellen Situation und definieren gemeinsam klare Ziele.</p>
+                            <p>Anschließend entwickeln wir ein maßgeschneidertes Konzept, setzen die Lösung um und begleiten Sie bis zum stabil laufenden Betrieb.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item" role="listitem">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>Arbeiten Sie auch mit bestehenden Systemen weiter?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <div class="faq-answer-inner">
+                            <p>Ja – Wo immer sinnvoll, binden wir vorhandene Systeme ein.</p>
+                            <p>Nur dort, wo Technik veraltet oder unsicher ist, empfehlen wir Alternativen. So bleiben Kosten überschaubar und Prozesse stabil.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item" role="listitem">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>Wie stellen Sie sicher, dass ein Projekt im Zeit- und Budgetrahmen bleibt?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <div class="faq-answer-inner">
+                            <p>Durch strukturiertes Projektmanagement, klare Meilensteine und regelmäßige Abstimmungen. Transparenz ist uns wichtig. Sie wissen jederzeit, wo Ihr Projekt steht.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item" role="listitem">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>Sind Ihre Lösungen skalierbar und zukunftssicher?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <div class="faq-answer-inner">
+                            <p>Ja. Wir entwickeln Architektur und Software so, dass sie mit Ihrem Unternehmen wachsen können – technisch stabil, sicher und erweiterbar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item" role="listitem">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>Bieten Sie auch Support nach der Einführung an?</span>
+                        <span class="faq-icon" aria-hidden="true"></span>
+                    </button>
+                    <div class="faq-answer" role="region">
+                        <div class="faq-answer-inner">
+                            <p>Selbstverständlich. Wir unterstützen Sie auf Wunsch langfristig mit Wartung, Monitoring und Weiterentwicklung – damit Ihre Lösung dauerhaft zuverlässig bleibt.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pre-footer CTA -->
+        <section class="cta-section" aria-labelledby="cta-title">
+            <div class="cta-box">
+                <div class="cta-box-inner">
+                    <h2 id="cta-title" class="cta-title">Bereit für den nächsten Schritt? Kontaktieren Sie uns.</h2>
+                    <a href="/kontakt" class="btn-primary magnetic-btn">
+                        <span class="btn-label">Jetzt Kontakt aufnehmen</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer site-footer-expanded" role="contentinfo">
+        <nav aria-label="Footer-Navigation">
+            <div class="footer-nav-grid">
+                <div class="footer-nav-col">
+                    <h4 class="footer-nav-heading">LEISTUNGEN</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="/leistungen/softwareentwicklung">Softwareentwicklung</a></li>
+                        <li><a href="/leistungen/cloud-infrastruktur">Cloud-Infrastruktur</a></li>
+                        <li><a href="/leistungen/integration-schnittstellen">Integration &amp; Schnittstellen</a></li>
+                        <li><a href="/leistungen/daten-reporting">Daten &amp; Reporting</a></li>
+                        <li><a href="/leistungen/projektmanagement">Projektmanagement</a></li>
+                        <li><a href="/leistungen/ki-enablement">KI-Enablement</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav-col">
+                    <h4 class="footer-nav-heading">BRANCHEN</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="/branchen/infrastruktur-energieversorgung">Infrastruktur &amp; Energieversorgung</a></li>
+                        <li><a href="/branchen/bauwirtschaft">Bauwirtschaft</a></li>
+                        <li><a href="/branchen/immobilien-assets">Immobilien &amp; Assets</a></li>
+                    </ul>
+
+                </div>
+
+                <div class="footer-nav-col">
+                    <h4 class="footer-nav-heading">VORGEHEN (PROJEKTPHASEN)</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="/projektphasen/business-enablement">Business Enablement</a></li>
+                        <li><a href="/projektphasen/requirement-engineering">Requirement Engineering</a></li>
+                        <li><a href="/projektphasen/loesungsdesign">Lösungsdesign</a></li>
+                        <li><a href="/projektphasen/prozess-it-architektur">Prozess &amp; IT-Architektur</a></li>
+                        <li><a href="/projektphasen/implementierung">Implementierung</a></li>
+                        <li><a href="/projektphasen/service-management">Service Management</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav-col">
+                    <h4 class="footer-nav-heading">INSIGHTS</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="/insights/">Alle Beiträge</a></li>
+                        <li><a href="/insights/datenbasis-bauprojekte">Datenbasis im Bauprojekt</a></li>
+                        <li><a href="/insights/power-bi-infrastrukturprojekt">Power BI im Infrastrukturprojekt</a></li>
+                        <li><a href="/insights/ki-im-bau-realitaetscheck">KI im Bau: Realitätscheck</a></li>
+                    </ul>
+                </div>
+                <div class="footer-nav-col footer-col-unternehmen">
+                    <h4 class="footer-nav-heading">UNTERNEHMEN</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="/uber-uns">Über uns</a></li>
+                        <li><a href="/kontakt">Kontakt</a></li>
+                        <li><a href="/kontakt#impressum">Impressum</a></li>
+                        <li><a href="/kontakt#datenschutz">Datenschutz</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <p class="footer-copyright footer-copyright-desktop">© 2026 wisepex GmbH · Baumbreite 19 · 49170 Hagen a.T.W.</p>
+        <div class="footer-bottom-bar">
+            <div class="footer-links">
+                <a href="/kontakt">KONTAKT</a>
+                <a href="/kontakt#impressum">IMPRESSUM</a>
+                <a href="/kontakt#datenschutz">DATENSCHUTZ</a>
+            </div>
+            <p class="footer-copyright">© 2026 wisepex GmbH · Baumbreite 19 · 49170 Hagen a.T.W.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/4954018369474" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Kontakt via WhatsApp">
+        <span class="whatsapp-pulse" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="hero.js" defer></script>
+    <script src="nav-dropdown.js" defer></script>
+    <script src="main.js" defer></script>
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
+          "@id": "https://wisepex.com/#organization",
+          "name": "wisepex GmbH",
+          "legalName": "wisepex GmbH",
+          "url": "https://wisepex.com",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://wisepex.com/img/black-logo-wisepex.png",
+            "width": 512,
+            "height": 160
+          },
+          "image": "https://wisepex.com/img/og-wisepex.png",
+          "email": "hello@wisepex.com",
+          "telephone": "+49-5401-8369474",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Baumbreite 19",
+            "addressLocality": "Hagen a.T.W.",
+            "postalCode": "49170",
+            "addressCountry": "DE",
+            "addressRegion": "Niedersachsen"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 52.1897,
+            "longitude": 8.0041
+          },
+          "areaServed": [
+            { "@type": "Country", "name": "Deutschland" },
+            { "@type": "Country", "name": "Österreich" },
+            { "@type": "Country", "name": "Schweiz" }
+          ],
+          "foundingDate": "2022",
+          "taxID": "DE367321543",
+          "identifier": {
+            "@type": "PropertyValue",
+            "name": "Handelsregisternummer",
+            "value": "HRB 220222",
+            "description": "Amtsgericht Osnabrück"
+          },
+          "founders": [
+            { "@type": "Person", "name": "Oliver Popken", "jobTitle": "Geschäftsführer" },
+            { "@type": "Person", "name": "Dennis Schlinge", "jobTitle": "Geschäftsführer" },
+            { "@type": "Person", "name": "Soeren Wentzel", "jobTitle": "Geschäftsführer" }
+          ],
+          "sameAs": [
+            "https://www.linkedin.com/company/wisepex",
+            "https://www.xing.com/pages/wisepex"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "IT-Dienstleistungen wisepex GmbH",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Softwareentwicklung", "url": "https://wisepex.com/leistungen/softwareentwicklung" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cloud-Infrastruktur", "url": "https://wisepex.com/leistungen/cloud-infrastruktur" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Integration & Schnittstellen", "url": "https://wisepex.com/leistungen/integration-schnittstellen" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Daten & Reporting", "url": "https://wisepex.com/leistungen/daten-reporting" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Projektmanagement", "url": "https://wisepex.com/leistungen/projektmanagement" } }
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://wisepex.com/#website",
+          "url": "https://wisepex.com",
+          "name": "wisepex GmbH",
+          "description": "Digitalisierung für Bau, Infrastruktur und Immobilien auf Basis von Microsoft Azure, Microsoft 365 und Power BI",
+          "publisher": { "@id": "https://wisepex.com/#organization" },
+          "inLanguage": "de-DE"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://wisepex.com/#webpage",
+          "url": "https://wisepex.com/",
+          "name": "IT-Beratung & Softwareentwicklung für den Mittelstand – wisepex GmbH",
+          "description": "Digitalisierung für Bau, Infrastruktur und Immobilien — auf Basis von Microsoft Azure, Microsoft 365 und Power BI. Praxisnah und transparent.",
+          "isPartOf": { "@id": "https://wisepex.com/#website" },
+          "about": { "@id": "https://wisepex.com/#organization" },
+          "inLanguage": "de-DE"
+        }
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Wie läuft ein typisches Projekt mit wisepex ab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wir starten mit einer Analyse Ihrer aktuellen Situation und definieren gemeinsam klare Ziele. Anschließend entwickeln wir ein maßgeschneidertes Konzept, setzen die Lösung um und begleiten Sie bis zum stabil laufenden Betrieb."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Arbeiten Sie auch mit bestehenden Systemen weiter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja – wo immer sinnvoll, binden wir vorhandene Systeme ein. Nur dort, wo Technik veraltet oder unsicher ist, empfehlen wir Alternativen. So bleiben Kosten überschaubar und Prozesse stabil."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie stellen Sie sicher, dass ein Projekt im Zeit- und Budgetrahmen bleibt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Durch strukturiertes Projektmanagement, klare Meilensteine und regelmäßige Abstimmungen. Transparenz ist uns wichtig – Sie wissen jederzeit, wo Ihr Projekt steht."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sind Ihre Lösungen skalierbar und zukunftssicher?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Wir entwickeln Architektur und Software so, dass sie mit Ihrem Unternehmen wachsen können – technisch stabil, sicher und erweiterbar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bieten Sie auch Support nach der Einführung an?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Selbstverständlich. Wir unterstützen Sie auf Wunsch langfristig mit Wartung, Monitoring und Weiterentwicklung – damit Ihre Lösung dauerhaft zuverlässig bleibt."
+          }
+        }
+      ]
+    }
+    </script>
+
+</body>
+</html>

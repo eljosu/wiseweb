@@ -1,0 +1,623 @@
+/* ============================================================
+   NAVBAR MEGA-MENU + MOBILE NAV  ·  wisepex
+   Scoped, self-contained enhancement for the shared navbar.
+   Reveal/stagger = pure CSS (SEO-safe, no JS dependency).
+   JS (nav-dropdown.js) only manages open state, ARIA, intent.
+   ============================================================ */
+
+:root {
+    --nav-mega-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --nav-mega-radius: 1.25rem;
+    --nav-stagger: 0.045s;
+}
+
+/* Anchor context for the absolutely-positioned desktop panels */
+.navbar {
+    position: relative;
+}
+
+/* nav-links is now a <ul> — strip list defaults, keep the flex row */
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+}
+
+/* Label + caret sit together as one nav entry */
+.nav-link-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+/* Caret toggle button (disclosure trigger on every viewport) */
+.nav-caret {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    border-radius: 50%;
+    transition: color var(--transition-normal), background var(--transition-normal);
+}
+
+.nav-caret:hover {
+    color: var(--neon-blue);
+}
+
+.nav-caret:focus-visible {
+    outline: 2px solid var(--neon-purple);
+    outline-offset: 2px;
+}
+
+.nav-caret-icon {
+    width: 0.7rem;
+    height: 0.7rem;
+    transition: transform var(--transition-normal);
+}
+
+.nav-caret[aria-expanded="true"] {
+    color: var(--neon-blue);
+}
+
+.nav-caret[aria-expanded="true"] .nav-caret-icon {
+    transform: rotate(180deg);
+}
+
+/* ============================================================
+   DESKTOP MEGA PANEL  (≥ 901px)
+   ============================================================ */
+.nav-mega {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1001;
+    padding-top: 0.85rem;            /* transparent hover bridge */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity var(--transition-normal),
+                transform 0.35s var(--nav-mega-ease),
+                visibility 0s linear 0.3s;
+    pointer-events: none;
+}
+
+.nav-item.is-open > .nav-mega {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity var(--transition-normal),
+                transform 0.4s var(--nav-mega-ease),
+                visibility 0s;
+    pointer-events: auto;
+}
+
+.nav-mega-inner {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--nav-mega-radius);
+    box-shadow: 0 18px 50px rgba(19, 4, 234, 0.16),
+                0 4px 14px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    padding: 1.1rem;
+    overflow: hidden;
+}
+
+/* gradient hairline along the top edge of the card */
+.nav-mega-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon-blue), var(--neon-purple), transparent);
+    opacity: 0.85;
+}
+
+/* pointer-tracking glow (CSS vars updated by JS, cheap) */
+.nav-mega-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(129, 55, 255, 0.12),
+        transparent 60%);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    pointer-events: none;
+}
+
+.nav-item.is-open > .nav-mega .nav-mega-inner::after {
+    opacity: 1;
+}
+
+.nav-mega--services .nav-mega-inner {
+    width: min(90vw, 600px);
+}
+
+.nav-mega--phasen .nav-mega-inner {
+    width: min(94vw, 660px);
+}
+
+/* Header strip: eyebrow + hub overview link */
+.nav-mega-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.15rem 0.6rem 0.85rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(19, 4, 234, 0.1);
+}
+
+.nav-mega-eyebrow {
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--neon-purple);
+}
+
+.nav-mega-hub {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--neon-blue);
+    text-decoration: none;
+    transition: gap var(--transition-normal), color var(--transition-normal);
+}
+
+.nav-mega-hub span {
+    transition: transform var(--transition-normal);
+}
+
+.nav-mega-hub:hover {
+    color: var(--neon-purple);
+}
+
+.nav-mega-hub:hover span {
+    transform: translateX(3px);
+}
+
+.nav-mega-hub:focus-visible {
+    outline: 2px solid var(--neon-purple);
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+/* Item grid */
+.nav-mega-grid {
+    display: grid;
+    gap: 0.3rem;
+}
+
+.nav-mega-grid--services,
+.nav-mega-grid--phasen {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* Single item */
+.nav-mega-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.7rem 0.75rem;
+    border-radius: 0.85rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: background var(--transition-normal);
+    /* per-item entrance, staggered while open */
+    opacity: 0;
+    transform: translateY(8px);
+    transition: background var(--transition-normal),
+                opacity 0.4s var(--nav-mega-ease),
+                transform 0.4s var(--nav-mega-ease);
+}
+
+.nav-item.is-open > .nav-mega .nav-mega-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* stagger using nth-child (covers up to 6 items) */
+.nav-item.is-open > .nav-mega .nav-mega-item:nth-child(1) { transition-delay: calc(var(--nav-stagger) * 1); }
+.nav-item.is-open > .nav-mega .nav-mega-item:nth-child(2) { transition-delay: calc(var(--nav-stagger) * 2); }
+.nav-item.is-open > .nav-mega .nav-mega-item:nth-child(3) { transition-delay: calc(var(--nav-stagger) * 3); }
+.nav-item.is-open > .nav-mega .nav-mega-item:nth-child(4) { transition-delay: calc(var(--nav-stagger) * 4); }
+.nav-item.is-open > .nav-mega .nav-mega-item:nth-child(5) { transition-delay: calc(var(--nav-stagger) * 5); }
+.nav-item.is-open > .nav-mega .nav-mega-item:nth-child(6) { transition-delay: calc(var(--nav-stagger) * 6); }
+
+.nav-mega-item:hover {
+    background: rgba(19, 4, 234, 0.06);
+}
+
+.nav-mega-item:focus-visible {
+    outline: 2px solid var(--neon-purple);
+    outline-offset: 2px;
+    background: rgba(19, 4, 234, 0.06);
+}
+
+/* Icon badge (Leistungen) */
+.nav-mega-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 0.7rem;
+    color: var(--neon-blue);
+    background: linear-gradient(135deg, rgba(19, 4, 234, 0.12), rgba(129, 55, 255, 0.12));
+    border: 1px solid rgba(19, 4, 234, 0.12);
+    transition: color var(--transition-normal), background var(--transition-normal),
+                border-color var(--transition-normal), transform var(--transition-normal);
+}
+
+.nav-mega-icon svg {
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+/* Number badge (Projektphasen — sequential roadmap) */
+.nav-mega-num {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 0.7rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--neon-blue);
+    background: linear-gradient(135deg, rgba(19, 4, 234, 0.1), rgba(129, 55, 255, 0.1));
+    border: 1px solid rgba(19, 4, 234, 0.12);
+    transition: color var(--transition-normal), background var(--transition-normal),
+                border-color var(--transition-normal), transform var(--transition-normal);
+}
+
+.nav-mega-item:hover .nav-mega-icon,
+.nav-mega-item:hover .nav-mega-num,
+.nav-mega-item:focus-visible .nav-mega-icon,
+.nav-mega-item:focus-visible .nav-mega-num {
+    color: #fff;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    border-color: transparent;
+    transform: translateY(-1px);
+}
+
+.nav-mega-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    min-width: 0;
+}
+
+.nav-mega-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--text-primary);
+    transition: color var(--transition-normal);
+}
+
+.nav-mega-item:hover .nav-mega-title,
+.nav-mega-item:focus-visible .nav-mega-title {
+    color: var(--neon-blue);
+}
+
+.nav-mega-desc {
+    font-size: 0.74rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+}
+
+/* ----- Active mega-panel link (exact page match, set by nav-dropdown.js) -----
+   A submenu entry turns blue only on its own page; the hub link only on the
+   silo hub itself. Mirrors the hover badge so the current page reads clearly. */
+.nav-mega-item[aria-current="page"] {
+    background: rgba(19, 4, 234, 0.08);
+}
+
+.nav-mega-item[aria-current="page"] .nav-mega-title {
+    color: var(--neon-blue);
+}
+
+.nav-mega-item[aria-current="page"] .nav-mega-icon,
+.nav-mega-item[aria-current="page"] .nav-mega-num {
+    color: #fff;
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    border-color: transparent;
+}
+
+.nav-mega-hub[aria-current="page"] {
+    color: var(--neon-purple);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ============================================================
+   MOBILE NAV  (≤ 900px)
+   Pill collapses to logo + hamburger; links drop into a glass
+   panel with accordion sub-menus.
+   ============================================================ */
+@media (max-width: 900px) {
+
+    /* On mobile the pill spans full width: logo left, hamburger right.
+       This gives the absolute .nav-links panel (left:0/right:0) a proper
+       full-width anchor instead of inheriting the shrink-to-fit pill width. */
+    .navbar {
+        width: 95%;
+        justify-content: flex-start;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: auto;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+    }
+
+    .nav-toggle-box {
+        position: relative;
+        display: block;
+        width: 1.25rem;
+        height: 0.85rem;
+    }
+
+    .nav-toggle-bar {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--text-primary);
+        transition: transform var(--transition-normal), opacity var(--transition-normal), top var(--transition-normal);
+    }
+
+    .nav-toggle-bar:nth-child(1) { top: 0; }
+    .nav-toggle-bar:nth-child(2) { top: 50%; transform: translateY(-50%); }
+    .nav-toggle-bar:nth-child(3) { top: 100%; transform: translateY(-100%); }
+
+    .navbar.is-open .nav-toggle-bar:nth-child(1) {
+        top: 50%;
+        transform: translateY(-50%) rotate(45deg);
+    }
+
+    .navbar.is-open .nav-toggle-bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .navbar.is-open .nav-toggle-bar:nth-child(3) {
+        top: 50%;
+        transform: translateY(-50%) rotate(-45deg);
+    }
+
+    /* The dropdown panel that holds the whole menu */
+    .nav-links {
+        position: absolute;
+        top: calc(100% + 0.6rem);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.6rem;
+        background: var(--glass-bg);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border: 1px solid var(--glass-border);
+        border-radius: 1.25rem;
+        box-shadow: 0 18px 50px rgba(19, 4, 234, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        max-height: calc(100dvh - 7rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        opacity: 0;
+        transform: translateY(-10px) scale(0.99);
+        transform-origin: top center;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity var(--transition-normal),
+                    transform 0.35s var(--nav-mega-ease),
+                    visibility 0s linear 0.3s;
+    }
+
+    .navbar.is-open .nav-links {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity var(--transition-normal),
+                    transform 0.4s var(--nav-mega-ease),
+                    visibility 0s;
+    }
+
+    /* hide the desktop pill dividers inside the mobile panel */
+    .nav-links .nav-divider {
+        display: none;
+    }
+
+    .nav-item {
+        display: block;
+        border-radius: 0.85rem;
+    }
+
+    .nav-item:not(:last-child) {
+        border-bottom: 1px solid rgba(19, 4, 234, 0.08);
+    }
+
+    .nav-link-group {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 0.5rem;
+        /* Lock every top-level row to one height so the plain link row
+           (Über Uns) matches the caret rows. The caret is 3rem tall, so the
+           group matches it whether or not a caret is present. */
+        min-height: 3rem;
+    }
+
+    /* Safety net: if a page still has Über Uns as a bare <a> (no .nav-link-group
+       wrapper yet), promote it to the same flex row so its vertical padding
+       counts and the row height matches the caret rows. Harmless once wrapped. */
+    .nav-links .nav-item > a {
+        display: flex;
+        align-items: center;
+        min-height: 3rem;
+    }
+
+    /* The three top-level rows share identical type + vertical padding, so the
+       plain link (Über Uns — no caret) matches the height and rhythm of the
+       caret rows. Structure-based, so it applies whether or not the anchor
+       carries the .nav-link class. */
+    .nav-links .nav-link-group > a,
+    .nav-links .nav-item > a {
+        flex: 1;
+        font-size: 0.95rem;
+        letter-spacing: 0.04em;
+        padding: 0.95rem 0.85rem;
+    }
+
+    /* caret becomes a full-height tap target on the right */
+    .nav-caret {
+        width: 3rem;
+        height: 3rem;
+        margin-right: 0.1rem;
+        color: var(--neon-blue);
+    }
+
+    .nav-caret-icon {
+        width: 0.85rem;
+        height: 0.85rem;
+    }
+
+    /* Accordion panel — static, in-flow, height animated */
+    .nav-mega {
+        position: static;
+        padding-top: 0;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s var(--nav-mega-ease);
+    }
+
+    .nav-item.is-open > .nav-mega {
+        max-height: 70vh;
+    }
+
+    .nav-mega-inner {
+        width: auto !important;
+        background: rgba(19, 4, 234, 0.035);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border: none;
+        border-radius: 0.85rem;
+        box-shadow: none;
+        padding: 0.4rem 0.5rem 0.7rem;
+        margin: 0 0.35rem 0.6rem;
+    }
+
+    .nav-mega-inner::before,
+    .nav-mega-inner::after {
+        display: none;
+    }
+
+    .nav-mega-head {
+        padding: 0.5rem 0.6rem 0.6rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .nav-mega-grid--services,
+    .nav-mega-grid--phasen {
+        grid-template-columns: 1fr;
+    }
+
+    /* no per-item stagger / transform on mobile (in-flow accordion).
+       Descriptions are hidden here, so each row is single-line — center the
+       icon/number badge with the title instead of top-aligning it. */
+    .nav-mega-item {
+        align-items: center;
+        opacity: 1;
+        transform: none;
+        transition: background var(--transition-normal);
+        padding: 0.6rem 0.65rem;
+        gap: 0.7rem;
+    }
+
+    .nav-mega-icon,
+    .nav-mega-num {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 0.6rem;
+    }
+
+    .nav-mega-icon svg {
+        width: 1.05rem;
+        height: 1.05rem;
+    }
+
+    .nav-mega-num {
+        font-size: 0.74rem;
+    }
+
+    /* keep mobile accordion compact: titles only */
+    .nav-mega-desc {
+        display: none;
+    }
+
+    .nav-mega-title {
+        font-size: 0.92rem;
+    }
+}
+
+/* On real desktop, never show the hamburger or mobile-only chrome */
+@media (min-width: 901px) {
+    .nav-toggle {
+        display: none;
+    }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    .nav-mega,
+    .nav-mega-item,
+    .nav-links,
+    .nav-caret-icon,
+    .nav-toggle-bar {
+        transition-duration: 0.01ms !important;
+    }
+
+    .nav-item.is-open > .nav-mega .nav-mega-item {
+        transition-delay: 0s !important;
+        transform: none !important;
+    }
+}

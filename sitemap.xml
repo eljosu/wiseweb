@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+================================================================
+  sitemap.xml — wisepex.com
+  Upload to: https://wisepex.com/sitemap.xml
+  Declare in robots.txt: Sitemap: https://wisepex.com/sitemap.xml
+================================================================
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- TIER 0: Startseite -->
+  <url>
+    <loc>https://wisepex.com/</loc>
+    <lastmod>2026-07-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- TIER 1: Leistungen Hub -->
+  <url>
+    <loc>https://wisepex.com/leistungen/</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- TIER 2: Leistungen Detail Pages (Silo A) -->
+  <url>
+    <loc>https://wisepex.com/leistungen/softwareentwicklung</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wisepex.com/leistungen/cloud-infrastruktur</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wisepex.com/leistungen/integration-schnittstellen</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wisepex.com/leistungen/daten-reporting</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://wisepex.com/leistungen/projektmanagement</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://wisepex.com/leistungen/ki-enablement</loc>
+    <lastmod>2026-07-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- TIER 1: Branchen Hub (Silo C) -->
+  <url>
+    <loc>https://wisepex.com/branchen/</loc>
+    <lastmod>2026-07-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- TIER 2: Branchen Detail Pages (Silo C) — priority-ordered -->
+  <url>
+    <loc>https://wisepex.com/branchen/infrastruktur-energieversorgung</loc>
+    <lastmod>2026-07-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://wisepex.com/branchen/bauwirtschaft</loc>
+    <lastmod>2026-07-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wisepex.com/branchen/immobilien-assets</loc>
+    <lastmod>2026-07-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.82</priority>
+  </url>
+
+  <!-- TIER 1: Projektphasen Hub -->
+  <url>
+    <loc>https://wisepex.com/projektphasen/</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- TIER 2: Projektphasen Detail Pages (Silo B) -->
+  <url>
+    <loc>https://wisepex.com/projektphasen/business-enablement</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://wisepex.com/projektphasen/requirement-engineering</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://wisepex.com/projektphasen/loesungsdesign</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://wisepex.com/projektphasen/prozess-it-architektur</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://wisepex.com/projektphasen/implementierung</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://wisepex.com/projektphasen/service-management</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <!-- TIER 1: Insights Hub (Silo D) -->
+  <url>
+    <loc>https://wisepex.com/insights/</loc>
+    <lastmod>2026-07-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- TIER 2: Insights Beiträge (Silo D) -->
+  <url>
+    <loc>https://wisepex.com/insights/datenbasis-bauprojekte</loc>
+    <lastmod>2026-07-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wisepex.com/insights/power-bi-infrastrukturprojekt</loc>
+    <lastmod>2026-06-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://wisepex.com/insights/ki-im-bau-realitaetscheck</loc>
+    <lastmod>2026-06-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- TIER 1: Über uns -->
+  <url>
+    <loc>https://wisepex.com/uber-uns</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- TIER 1: Kontakt -->
+  <url>
+    <loc>https://wisepex.com/kontakt</loc>
+    <lastmod>2026-06-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+</urlset>

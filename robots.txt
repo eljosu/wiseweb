@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /mitarbeitende/
+Disallow: /uber-img/
+
+Sitemap: https://wisepex.com/sitemap.xml
